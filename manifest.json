@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "Social Media Time Tracker",
+  "version": "2.0.0",
+  "description": "Track daily time spent on social media platforms with configurable limits, analytics, focus mode, and enterprise policies.",
+  "permissions": [
+    "tabs",
+    "alarms",
+    "storage",
+    "notifications",
+    "idle"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline'"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.facebook.com/*",
+        "https://*.instagram.com/*",
+        "https://*.twitter.com/*",
+        "https://*.x.com/*",
+        "https://*.youtube.com/*",
+        "https://*.reddit.com/*",
+        "https://*.tiktok.com/*",
+        "https://*.linkedin.com/*",
+        "https://*.snapchat.com/*"
+      ],
+      "js": [
+        "shared/constants.js",
+        "shared/utils.js",
+        "content/content.js",
+        "content/focus-mode.js"
+      ],
+      "css": [
+        "content/content.css",
+        "content/focus-mode.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-tracking": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Toggle tracking on/off"
+    },
+    "open-analytics": {
+      "suggested_key": {
+        "default": "Alt+Shift+A"
+      },
+      "description": "Open analytics dashboard"
+    }
+  },
+  "storage": {
+    "managed_schema": "managed_schema.json"
+  }
+}

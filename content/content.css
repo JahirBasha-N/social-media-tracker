@@ -1,0 +1,107 @@
+/* Social Media Tracker - Overlay Banner Styles */
+/* All classes prefixed with smt- to avoid conflicts */
+
+.smt-overlay-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147483647;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-100%);
+  animation: smt-slide-down 0.35s ease forwards;
+}
+
+.smt-overlay-banner.smt-warning {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+}
+
+.smt-overlay-banner.smt-exceeded {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.smt-overlay-banner.smt-hiding {
+  animation: smt-slide-up 0.3s ease forwards;
+}
+
+.smt-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.smt-banner-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.smt-banner-text {
+  line-height: 1.3;
+}
+
+.smt-banner-text .smt-banner-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.smt-banner-text .smt-banner-detail {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+.smt-banner-dismiss {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.smt-banner-dismiss:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.smt-banner-dismiss:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@keyframes smt-slide-down {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes smt-slide-up {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}

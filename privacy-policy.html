@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media Time Tracker - Privacy Policy</title>
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --text: #1f2937;
+      --bg: #ffffff;
+      --border: #e5e7eb;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 2.5em;
+      margin-bottom: 0.5em;
+      font-weight: 700;
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.5em;
+      margin-top: 2em;
+      margin-bottom: 0.5em;
+      font-weight: 600;
+      padding-bottom: 0.3em;
+      border-bottom: 2px solid var(--border);
+    }
+
+    h3 {
+      color: var(--text);
+      font-size: 1.2em;
+      margin-top: 1.5em;
+      margin-bottom: 0.5em;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 1em 0;
+    }
+
+    ul {
+      margin: 1em 0;
+      padding-left: 2em;
+    }
+
+    li {
+      margin: 0.5em 0;
+    }
+
+    strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .effective-date {
+      font-size: 0.9em;
+      color: #6b7280;
+      margin-bottom: 2em;
+    }
+
+    .highlight-box {
+      background: #f3f4f6;
+      border-left: 4px solid var(--primary);
+      padding: 1em 1.5em;
+      margin: 1.5em 0;
+      border-radius: 4px;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 4em;
+      padding-top: 2em;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="effective-date"><strong>Effective Date:</strong> February 14, 2026</p>
+  <p class="effective-date"><strong>Last Updated:</strong> February 14, 2026</p>
+
+  <div class="highlight-box">
+    <p><strong>TL;DR:</strong> Social Media Time Tracker is completely privacy-focused. All your data stays on your device. We don't collect, transmit, or store any personal information on external servers. Ever.</p>
+  </div>
+
+  <h2>1. Introduction</h2>
+  <p>Social Media Time Tracker ("we", "our", or "the extension") is committed to protecting your privacy. This Privacy Policy explains how the extension handles data.</p>
+
+  <h2>2. Data Collection and Storage</h2>
+
+  <h3>2.1 What Data We Collect</h3>
+  <p>The extension collects and stores the following data <strong>locally on your device only</strong>:</p>
+  <ul>
+    <li><strong>Usage Time Data:</strong> Time spent on supported social media platforms (Facebook, Twitter, Instagram, LinkedIn, YouTube, TikTok, Reddit, Pinterest)</li>
+    <li><strong>User Settings:</strong> Your configured time limits, notification preferences, focus mode settings, theme preferences, and other customization options</li>
+    <li><strong>Historical Data:</strong> Up to 30 days of historical usage data for analytics purposes</li>
+    <li><strong>Focus Mode State:</strong> Active focus mode sessions and grace period information</li>
+  </ul>
+
+  <h3>2.2 Where Data Is Stored</h3>
+  <p>All data is stored <strong>locally on your device</strong> using Chrome's <code>chrome.storage.local</code> API. This data:</p>
+  <ul>
+    <li>Never leaves your device</li>
+    <li>Is not transmitted to any external servers</li>
+    <li>Is not shared with third parties</li>
+    <li>Is not accessible to the extension developers</li>
+    <li>Can be deleted at any time by uninstalling the extension or clearing Chrome's extension data</li>
+  </ul>
+
+  <div class="highlight-box">
+    <p><strong>Important:</strong> If you use Chrome Sync, your extension data may be synced across your devices through Google's sync infrastructure. This is controlled by your Chrome sync settings, not by this extension. We do not have access to any synced data.</p>
+  </div>
+
+  <h2>3. Data Usage</h2>
+  <p>The data collected is used exclusively for:</p>
+  <ul>
+    <li>Tracking time spent on social media platforms</li>
+    <li>Enforcing time limits you have set</li>
+    <li>Displaying usage statistics and analytics</li>
+    <li>Triggering notifications and focus mode</li>
+    <li>Providing break reminders</li>
+    <li>Generating exportable reports (JSON/CSV format, at your request)</li>
+  </ul>
+
+  <h2>4. Permissions Explanation</h2>
+  <p>The extension requires the following Chrome permissions:</p>
+  <ul>
+    <li><strong>storage:</strong> Store usage data and settings locally on your device</li>
+    <li><strong>alarms:</strong> Schedule periodic tracking updates (every 30 seconds while active)</li>
+    <li><strong>notifications:</strong> Display usage limit alerts and break reminders</li>
+    <li><strong>tabs:</strong> Detect which social media tabs are active for tracking purposes</li>
+    <li><strong>idle:</strong> Detect when you're away from your computer to pause tracking</li>
+    <li><strong>commands:</strong> Enable keyboard shortcuts for quick access</li>
+    <li><strong>Host permissions (https://*):</strong> Required to inject content scripts on social media websites for displaying banners and focus mode screens</li>
+  </ul>
+
+  <p><strong>Note:</strong> Despite having tab permissions, the extension only monitors tabs that match supported social media platforms. It does not track or record your browsing activity on other websites.</p>
+
+  <h2>5. Data Sharing and Third Parties</h2>
+  <p>We do not share any data with third parties because:</p>
+  <ul>
+    <li>We don't collect any data from you</li>
+    <li>All data stays on your device</li>
+    <li>The extension does not communicate with any external servers</li>
+    <li>There are no analytics services, advertising networks, or third-party integrations</li>
+  </ul>
+
+  <h2>6. Enterprise/Managed Deployments</h2>
+  <p>If you use this extension in an enterprise environment where IT administrators have deployed it with managed policies:</p>
+  <ul>
+    <li>Administrators can enforce certain settings (like minimum/maximum time limits)</li>
+    <li>These policies are applied locally through Chrome's managed storage</li>
+    <li>The extension still does not transmit any data externally</li>
+    <li>Contact your IT administrator for information about enterprise policies</li>
+  </ul>
+
+  <h2>7. Data Export and Deletion</h2>
+
+  <h3>7.1 Export Your Data</h3>
+  <p>You can export all your usage data at any time:</p>
+  <ul>
+    <li>Go to the extension's Options page</li>
+    <li>Click "Export Data"</li>
+    <li>Choose JSON or CSV format</li>
+    <li>Save the file to your device</li>
+  </ul>
+
+  <h3>7.2 Delete Your Data</h3>
+  <p>To delete all data stored by the extension:</p>
+  <ul>
+    <li><strong>Option 1:</strong> Uninstall the extension (removes all data immediately)</li>
+    <li><strong>Option 2:</strong> Right-click the extension icon → "Remove from Chrome"</li>
+    <li><strong>Option 3:</strong> Go to <code>chrome://extensions/</code> → Find the extension → Click "Remove"</li>
+  </ul>
+
+  <h2>8. Security</h2>
+  <p>The extension implements security best practices:</p>
+  <ul>
+    <li><strong>Content Security Policy (CSP):</strong> Prevents injection attacks</li>
+    <li><strong>XSS Prevention:</strong> Uses DOM APIs instead of innerHTML</li>
+    <li><strong>Input Validation:</strong> All user inputs are validated and sanitized</li>
+    <li><strong>HTTPS Only:</strong> Content scripts only run on HTTPS pages</li>
+    <li><strong>No External Resources:</strong> All code runs locally, no external scripts or CDNs</li>
+  </ul>
+
+  <h2>9. Children's Privacy</h2>
+  <p>This extension does not knowingly collect information from anyone. Since all data is stored locally and not transmitted, there is no age-related data collection concern. However, the extension is intended for users who are able to manage their own social media usage.</p>
+
+  <h2>10. Changes to This Privacy Policy</h2>
+  <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated "Last Updated" date. Continued use of the extension after changes constitutes acceptance of the updated policy.</p>
+
+  <h2>11. Open Source</h2>
+  <p>This extension is open source. You can review the complete source code on GitHub to verify our privacy practices:</p>
+  <p><a href="https://github.com/JahirBasha-N/social-media-tracker" target="_blank">https://github.com/JahirBasha-N/social-media-tracker</a></p>
+
+  <h2>12. Contact Information</h2>
+  <p>If you have questions about this Privacy Policy or the extension's privacy practices, you can:</p>
+  <ul>
+    <li>Open an issue on our <a href="https://github.com/JahirBasha-N/social-media-tracker/issues" target="_blank">GitHub repository</a></li>
+    <li>Review the source code to understand exactly how data is handled</li>
+  </ul>
+
+  <h2>13. Legal Compliance</h2>
+  <p>This extension complies with:</p>
+  <ul>
+    <li><strong>GDPR (General Data Protection Regulation):</strong> No personal data is collected or processed</li>
+    <li><strong>CCPA (California Consumer Privacy Act):</strong> No personal information is sold or shared</li>
+    <li><strong>Chrome Web Store Developer Program Policies:</strong> Full compliance with Google's requirements</li>
+  </ul>
+
+  <div class="highlight-box">
+    <p><strong>Your Privacy, Guaranteed:</strong> The fundamental design of this extension ensures your privacy. By keeping all data local and avoiding any network communication, your usage patterns remain completely private. Not even the extension developers can access your data.</p>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Social Media Time Tracker. All rights reserved.</p>
+    <p><a href="https://github.com/JahirBasha-N/social-media-tracker">View on GitHub</a></p>
+  </footer>
+</body>
+</html>

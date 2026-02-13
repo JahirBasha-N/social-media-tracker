@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "properties": {
+    "globalEnabled": {
+      "title": "Global tracking enabled",
+      "description": "Force tracking on or off for all users",
+      "type": "boolean"
+    },
+    "maxLimitMinutes": {
+      "title": "Maximum allowed daily limit (minutes)",
+      "description": "Users cannot set a per-platform limit higher than this value",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1440
+    },
+    "minLimitMinutes": {
+      "title": "Minimum allowed daily limit (minutes)",
+      "description": "Users cannot set a per-platform limit lower than this value",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1440
+    },
+    "forcedPlatforms": {
+      "title": "Forced platform list",
+      "description": "Platforms that must be tracked and cannot be disabled by users",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["facebook", "instagram", "twitter", "youtube", "reddit", "tiktok", "linkedin", "snapchat"]
+      }
+    },
+    "focusModeForced": {
+      "title": "Force focus mode",
+      "description": "If true, focus mode is always enabled and cannot be turned off",
+      "type": "boolean"
+    },
+    "exportDisabled": {
+      "title": "Disable data export",
+      "description": "If true, users cannot export their usage data",
+      "type": "boolean"
+    }
+  }
+}

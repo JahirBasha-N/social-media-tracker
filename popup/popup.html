@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="smt-popup">
+    <header class="smt-header">
+      <h1>Social Media Tracker</h1>
+      <div class="smt-controls">
+        <label class="smt-toggle" title="Toggle tracking">
+          <input type="checkbox" id="globalToggle" checked aria-label="Toggle tracking on/off">
+          <span class="smt-toggle-slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <div class="smt-status" id="trackingStatus" role="status">
+      <span class="smt-status-dot" aria-hidden="true"></span>
+      <span id="statusText">Tracking active</span>
+    </div>
+
+    <div class="smt-platforms" id="platformList" role="list" aria-label="Platform usage">
+      <!-- Platform cards built by JS using DOM APIs -->
+    </div>
+
+    <footer class="smt-footer">
+      <button id="analyticsBtn" class="smt-btn smt-btn-secondary" aria-label="Open analytics dashboard">Analytics</button>
+      <button id="optionsBtn" class="smt-btn" aria-label="Open settings page">Settings</button>
+    </footer>
+  </div>
+
+  <div class="smt-sr-only" aria-live="polite" aria-atomic="true" id="smtAnnounce"></div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/utils.js"></script>
+  <script src="../shared/theme.js"></script>
+  <script src="../shared/accessibility.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

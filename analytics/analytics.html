@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics - Social Media Tracker</title>
+  <link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+  <div class="smt-analytics">
+    <header class="smt-header">
+      <h1>Usage Analytics</h1>
+      <div class="smt-period-selector" role="group" aria-label="Select time period">
+        <button class="smt-period-btn active" data-days="7" aria-pressed="true">7 Days</button>
+        <button class="smt-period-btn" data-days="30" aria-pressed="false">30 Days</button>
+        <button class="smt-period-btn" data-days="90" aria-pressed="false">90 Days</button>
+      </div>
+    </header>
+
+    <!-- Stats Grid -->
+    <div class="smt-stats-grid" role="region" aria-label="Summary statistics">
+      <div class="smt-stat-card">
+        <div class="smt-stat-label">Total Time</div>
+        <div class="smt-stat-value" id="totalTime">--</div>
+      </div>
+      <div class="smt-stat-card">
+        <div class="smt-stat-label">Daily Average</div>
+        <div class="smt-stat-value" id="dailyAvg">--</div>
+      </div>
+      <div class="smt-stat-card">
+        <div class="smt-stat-label">Peak Day</div>
+        <div class="smt-stat-value" id="peakDay">--</div>
+      </div>
+      <div class="smt-stat-card">
+        <div class="smt-stat-label">Most Used</div>
+        <div class="smt-stat-value" id="mostUsed">--</div>
+      </div>
+      <div class="smt-stat-card smt-stat-accent">
+        <div class="smt-stat-label">Productivity Score</div>
+        <div class="smt-stat-value smt-stat-large" id="productivityScore">--</div>
+      </div>
+    </div>
+
+    <!-- Daily Trend Chart -->
+    <section class="smt-chart-section" aria-label="Daily usage trend">
+      <h2>Daily Usage Trend</h2>
+      <div class="smt-chart-container">
+        <canvas id="trendChart" aria-label="Bar chart showing daily social media usage over time"></canvas>
+      </div>
+    </section>
+
+    <!-- Platform Breakdown Chart -->
+    <section class="smt-chart-section" aria-label="Platform breakdown">
+      <h2>Platform Breakdown</h2>
+      <div class="smt-chart-container">
+        <canvas id="platformChart" aria-label="Bar chart showing usage per platform"></canvas>
+      </div>
+    </section>
+
+    <!-- Platform Details Table -->
+    <section class="smt-chart-section" aria-label="Detailed platform statistics">
+      <h2>Platform Details</h2>
+      <div id="platformDetails" role="table" aria-label="Platform usage details"></div>
+    </section>
+  </div>
+
+  <div class="smt-sr-only" aria-live="polite" aria-atomic="true" id="smtAnnounce"></div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/utils.js"></script>
+  <script src="../shared/theme.js"></script>
+  <script src="../shared/accessibility.js"></script>
+  <script src="chart-renderer.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>

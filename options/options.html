@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Social Media Tracker</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="smt-options">
+    <header class="smt-header">
+      <h1>Social Media Tracker Settings</h1>
+    </header>
+
+    <!-- General -->
+    <section class="smt-section" aria-label="General settings">
+      <h2>General</h2>
+      <div class="smt-option-row">
+        <label for="notificationsToggle">Browser notifications</label>
+        <label class="smt-toggle">
+          <input type="checkbox" id="notificationsToggle" checked aria-label="Enable browser notifications">
+          <span class="smt-toggle-slider"></span>
+        </label>
+      </div>
+      <div class="smt-option-row">
+        <label for="overlayToggle">Page overlay banners</label>
+        <label class="smt-toggle">
+          <input type="checkbox" id="overlayToggle" checked aria-label="Enable page overlay banners">
+          <span class="smt-toggle-slider"></span>
+        </label>
+      </div>
+      <div class="smt-option-row">
+        <label for="badgeToggle">Toolbar badge</label>
+        <label class="smt-toggle">
+          <input type="checkbox" id="badgeToggle" checked aria-label="Show time on toolbar badge">
+          <span class="smt-toggle-slider"></span>
+        </label>
+      </div>
+      <div class="smt-option-row">
+        <label for="darkModeSelect">Theme</label>
+        <select id="darkModeSelect" class="smt-select" aria-label="Choose theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <div class="smt-option-row">
+        <label for="idleThreshold">Idle timeout (seconds)</label>
+        <input type="number" id="idleThreshold" class="smt-limit-input" value="300" min="30" max="1800" aria-label="Idle timeout in seconds">
+      </div>
+    </section>
+
+    <!-- Focus Mode -->
+    <section class="smt-section" aria-label="Focus mode settings">
+      <h2>Focus Mode</h2>
+      <div class="smt-option-row">
+        <label for="focusModeToggle">Enable Focus Mode</label>
+        <label class="smt-toggle">
+          <input type="checkbox" id="focusModeToggle" aria-label="Enable focus mode">
+          <span class="smt-toggle-slider"></span>
+        </label>
+      </div>
+      <div class="smt-option-row">
+        <label for="focusModeAction">When limit exceeded</label>
+        <select id="focusModeAction" class="smt-select" aria-label="Action when limit exceeded">
+          <option value="block">Block page</option>
+          <option value="warn">Warn only</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Break Reminders -->
+    <section class="smt-section" aria-label="Break reminder settings">
+      <h2>Break Reminders</h2>
+      <div class="smt-option-row">
+        <label for="breakToggle">Enable break reminders</label>
+        <label class="smt-toggle">
+          <input type="checkbox" id="breakToggle" aria-label="Enable break reminders">
+          <span class="smt-toggle-slider"></span>
+        </label>
+      </div>
+      <div class="smt-option-row">
+        <label for="breakInterval">Remind after (minutes)</label>
+        <input type="number" id="breakInterval" class="smt-limit-input" value="25" min="5" max="120" aria-label="Break reminder interval">
+      </div>
+      <div class="smt-option-row">
+        <label for="breakDuration">Break duration (minutes)</label>
+        <input type="number" id="breakDuration" class="smt-limit-input" value="5" min="1" max="30" aria-label="Break duration">
+      </div>
+    </section>
+
+    <!-- Schedule -->
+    <section class="smt-section" aria-label="Schedule settings">
+      <h2>Scheduled Limits</h2>
+      <div class="smt-option-row">
+        <label for="scheduleToggle">Enable schedule</label>
+        <label class="smt-toggle">
+          <input type="checkbox" id="scheduleToggle" aria-label="Enable scheduled limits">
+          <span class="smt-toggle-slider"></span>
+        </label>
+      </div>
+      <div id="scheduleConfig" class="smt-schedule-config">
+        <div class="smt-option-row">
+          <label for="workStart">Work hours start</label>
+          <input type="time" id="workStart" class="smt-time-input" value="09:00" aria-label="Work hours start time">
+        </div>
+        <div class="smt-option-row">
+          <label for="workEnd">Work hours end</label>
+          <input type="time" id="workEnd" class="smt-time-input" value="17:00" aria-label="Work hours end time">
+        </div>
+        <div class="smt-option-row smt-days-row">
+          <span>Work days</span>
+          <div class="smt-day-checkboxes" id="workDays" role="group" aria-label="Work days selection">
+            <!-- Built by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Limits -->
+    <section class="smt-section" aria-label="Platform limit settings">
+      <h2>Platform Limits</h2>
+      <p class="smt-hint">Set daily time limits in minutes for each platform. Uncheck to disable tracking.</p>
+      <div class="smt-platform-list" id="platformSettings" role="list" aria-label="Platform settings">
+        <!-- Generated by JS -->
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="smt-section" aria-label="Custom categories">
+      <h2>Categories</h2>
+      <p class="smt-hint">Group platforms into categories with optional category limits.</p>
+      <div id="categoryList" role="list" aria-label="Category list"></div>
+      <button id="addCategoryBtn" class="smt-btn smt-btn-outline" aria-label="Add new category">+ Add Category</button>
+    </section>
+
+    <!-- Data -->
+    <section class="smt-section" aria-label="Data management">
+      <h2>Data</h2>
+      <div class="smt-option-row">
+        <span>Export usage data</span>
+        <div class="smt-export-controls">
+          <select id="exportFormat" class="smt-select" aria-label="Export format">
+            <option value="json">JSON</option>
+            <option value="csv">CSV</option>
+          </select>
+          <select id="exportRange" class="smt-select" aria-label="Export date range">
+            <option value="7">Last 7 days</option>
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="0">All time</option>
+          </select>
+          <button id="exportBtn" class="smt-btn" aria-label="Export data">Export</button>
+        </div>
+      </div>
+      <div class="smt-option-row">
+        <span>Reset today's usage data</span>
+        <button id="resetBtn" class="smt-btn smt-btn-danger" aria-label="Reset today's usage data">Reset</button>
+      </div>
+    </section>
+
+    <div class="smt-save-bar" id="saveBar">
+      <span id="saveStatus" role="status"></span>
+      <button id="saveBtn" class="smt-btn" aria-label="Save all settings">Save Settings</button>
+    </div>
+  </div>
+
+  <div class="smt-sr-only" aria-live="polite" aria-atomic="true" id="smtAnnounce"></div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/utils.js"></script>
+  <script src="../shared/theme.js"></script>
+  <script src="../shared/accessibility.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
